@@ -1,0 +1,13 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #d6d5d3;
+  font-family: var(--tds-sans, Geist, system-ui, -apple-system, sans-serif);
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--tds-mono, "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace);
+}

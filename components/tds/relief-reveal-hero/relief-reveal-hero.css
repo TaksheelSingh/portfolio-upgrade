@@ -1,0 +1,224 @@
+/* Relief Reveal Hero. The component: .tds-rrh, __art, __cover, __content. The rest styles the demo's content. */
+.tds-rrh {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+.tds-rrh__art,
+.tds-rrh__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The art is only seen through the 2D fallback (WebGL draws it into the canvas itself). */
+.tds-rrh__art {
+  z-index: 0;
+  transform: scale(1.06);
+  will-change: transform;
+}
+.tds-rrh__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tds-rrh__cover {
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+}
+/* Until the first frame is drawn, show only the cover colour (no flash of art or a black canvas). */
+.tds-rrh:not([data-ready]) .tds-rrh__art,
+.tds-rrh:not([data-ready]) .tds-rrh__cover {
+  visibility: hidden;
+}
+.tds-rrh__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.tds-rrh__content a,
+.tds-rrh__content button {
+  pointer-events: auto;
+}
+
+/* ---- Demo content ---- */
+.tds-rrh-demo {
+  --tds-rrh-blue: #0040ff;
+  font-family: var(--tds-sans, Geist, system-ui, -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+.tds-rrh-demo a {
+  color: inherit;
+  text-decoration: none;
+}
+.tds-rrh-demo :focus-visible {
+  outline: 2px solid var(--tds-rrh-blue);
+  outline-offset: 4px;
+}
+.tds-rrh-demo__header {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 20px 0;
+}
+.tds-rrh-demo__logo {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #000;
+}
+.tds-rrh-demo__nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+.tds-rrh-demo__links {
+  display: none;
+  align-items: center;
+  gap: 48px;
+}
+.tds-rrh-demo__links ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tds-rrh-demo__links a {
+  font-size: 14px;
+  line-height: 1.05;
+  white-space: nowrap;
+  color: #4f4f4f;
+  transition: color 0.2s;
+}
+.tds-rrh-demo__links a:hover {
+  color: var(--tds-rrh-blue);
+}
+.tds-rrh-demo__menu {
+  display: block;
+  width: 61px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tds-rrh-blue);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.tds-rrh-demo__menu:hover {
+  transform: scaleX(1.1);
+}
+.tds-rrh-demo__menu svg {
+  display: block;
+}
+.tds-rrh-demo__bottom {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 40px;
+  padding: 0 20px 20px;
+}
+.tds-rrh-demo__mark {
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+.tds-rrh-demo__title {
+  margin: 0;
+  font-family: var(--tds-display, "Instrument Serif", Georgia, serif);
+  font-size: clamp(38px, 8.2vw, 152px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: var(--tds-rrh-blue);
+}
+.tds-rrh-demo__sub {
+  margin: 0 0 0.3em -0.2em;
+  font-size: clamp(18px, 1.5625vw, 30px);
+  font-weight: 700;
+  line-height: 0.75;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: #3b3b3b;
+}
+.tds-rrh-demo__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  max-width: 394px;
+}
+.tds-rrh-demo__aside p {
+  margin: 0;
+  font-family: var(--tds-display, "Instrument Serif", Georgia, serif);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--tds-rrh-blue);
+}
+.tds-rrh-demo__cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(16px, 5vw, 20px);
+  line-height: 1.05;
+  white-space: nowrap;
+  color: #000;
+}
+.tds-rrh-demo__cta svg {
+  display: block;
+  transition: transform 0.3s;
+}
+.tds-rrh-demo__cta:hover svg {
+  transform: translate(4px, -4px);
+}
+@media (min-width: 640px) {
+  .tds-rrh-demo__links {
+    display: flex;
+  }
+}
+@media (min-width: 768px) {
+  .tds-rrh-demo__header {
+    padding: 40px 32px 0;
+  }
+  .tds-rrh-demo__nav {
+    width: 552px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .tds-rrh-demo__links {
+    width: 240px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .tds-rrh-demo__bottom {
+    padding: 0 32px 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .tds-rrh-demo__bottom {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .tds-rrh-demo__sub {
+    margin-left: 1.25vw;
+  }
+  .tds-rrh-demo__aside {
+    margin-bottom: 11.5vh;
+  }
+}
